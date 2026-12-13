@@ -1,3 +1,4 @@
+import splitIngredient from "@/lib/split-ingredient";
 import { Recipe, RecipeVersion } from "@/lib/types";
 import Link from "next/link";
 
@@ -19,15 +20,16 @@ export default function RecipeDetail({
       </Link>
       <h1>{recipe.title}</h1>
       <p>{recipe.description || "記載なし"}</p>
-      <h2>材料</h2>
+      <h2>材料 {ingredientLines.length}つ</h2>
       <ul>
         {ingredientLines.map((ingredient, index) => (
           <li key={index}>
-            {ingredient}
+            <span>{splitIngredient(ingredient).name}</span>
+            <span>{splitIngredient(ingredient).amount}</span>
           </li>
         ))}
       </ul>
-      <h2>手順</h2>
+      <h2>手順 {stepLines.length}ステップ</h2>
       <ol>
         {stepLines.map((step, index) => (
           <li key={index}>
