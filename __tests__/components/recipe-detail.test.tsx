@@ -69,6 +69,8 @@ test("材料と手順が行ごとに分かれて表示される", () => {
   const ingredientItemLines = within(lists[0]).getAllByRole("listitem");
   expect(ingredientItemLines).toHaveLength(4);
   expect(ingredientItemLines[0]).toHaveTextContent("じゃがいも");
+  expect(ingredientItemLines[1]).toHaveTextContent("玉ねぎ");
+  expect(ingredientItemLines[1]).toHaveTextContent("1個");
 
   // 手順のテスト
   const stepItemLines = within(lists[1]).getAllByRole("listitem");
