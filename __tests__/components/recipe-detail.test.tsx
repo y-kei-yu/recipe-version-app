@@ -26,7 +26,7 @@ const mockRecipeVersion1: RecipeVersion =
   id: 1,
   recipeId: 1,
   versionNumber: 1,
-  ingredients: "じゃがいも\n玉ねぎ\n卵\nオリーブオイル",
+  ingredients: "じゃがいも 2個\n玉ねぎ 1個\n卵\nオリーブオイル 大さじ1",
   steps: "じゃがいもの皮を剥く\n玉ねぎを1cm間隔で切る\n卵を溶く",
   changeMemo: null,
   rating: null,
@@ -57,6 +57,7 @@ test("レシピ名、説明、材料、手順が表示される", () => {
   expect(screen.getByText("レシピ1")).toBeInTheDocument();
   expect(screen.getByText("レシピ1の説明")).toBeInTheDocument();
   expect(screen.getByText("玉ねぎ")).toBeInTheDocument();
+  expect(screen.getByText("1個")).toBeInTheDocument();
   expect(screen.getByText("玉ねぎを1cm間隔で切る")).toBeInTheDocument();
 });
 
@@ -67,14 +68,23 @@ test("材料と手順が行ごとに分かれて表示される", () => {
   // 材料のテスト
   const ingredientItemLines = within(lists[0]).getAllByRole("listitem");
   expect(ingredientItemLines).toHaveLength(4);
-
   expect(ingredientItemLines[0]).toHaveTextContent("じゃがいも");
+  expect(ingredientItemLines[1]).toHaveTextContent("玉ねぎ");
+  expect(ingredientItemLines[1]).toHaveTextContent("1個");
 
   // 手順のテスト
   const stepItemLines = within(lists[1]).getAllByRole("listitem");
   expect(stepItemLines).toHaveLength(3);
-
   expect(stepItemLines[0]).toHaveTextContent("じゃがいもの皮を剥く");
+});
+
+test("材料と手順の見出しに、行の数が表示される", () => {
+  render(<RecipeDetail recipe={mockRecipe1} latestVersion={mockRecipeVersion1} />);
+  const ingredientHeading = screen.getByRole("heading", { level: 2, name: "材料 4つ" });
+  expect(ingredientHeading).toBeInTheDocument();
+
+  const stepHeading = screen.getByRole("heading", { level: 2, name: "手順 3ステップ" });
+  expect(stepHeading).toBeInTheDocument();
 });
 
 test("一覧画面へ戻るリンクが表示される", () => {

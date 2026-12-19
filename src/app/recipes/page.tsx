@@ -13,7 +13,7 @@ export default async function RecipesPage() {
 
   return (
     <div>
-      <h1>レシピ一覧</h1>
+      <h1 className="mb-4 text-2xl font-bold">レシピ一覧</h1>
       <RecipeList recipes={recipes} />
     </div>
   );
