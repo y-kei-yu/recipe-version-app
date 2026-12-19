@@ -31,7 +31,7 @@ export default function RecipeDetail({
           {ingredientLines.map((ingredient, index) => (
             <li key={index} className="flex justify-between gap-3 border-b border-border py-2.5 text-[17px] last:border-b-0">
               <span>{splitIngredient(ingredient).name}</span>
-              <span className="shrink-0 text-right font-bold whitespace-nowrap">{splitIngredient(ingredient).amount}</span>
+              <span className="max-w-[60%] shrink-0 text-right font-bold">{splitIngredient(ingredient).amount}</span>
             </li>
           ))}
         </ul>
