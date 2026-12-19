@@ -60,7 +60,7 @@ export default function RecipeForm() {
           id="ingredients"
           defaultValue={state.values.ingredients}
           name="ingredients"
-          placeholder={"例）\nじゃがいも 3個\n玉ねぎ 1個"}
+          placeholder={"例）\nじゃがいも 3個\n醤油（めんつゆでも可） 大さじ1"}
           className={`min-h-32 px-3 leading-relaxed ${controlClass}`}
         />
         {state.errors.ingredients && (
