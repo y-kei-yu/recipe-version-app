@@ -1,9 +1,13 @@
-import { expect, test } from "vitest";
-import { render, screen } from "@testing-library/react";
 import Page from "@/app/page";
+import { redirect } from "next/navigation";
+import { expect, test, vi } from "vitest";
 
-test("Page", () => {
-  render(<Page />);
-  expect(screen.getByRole("heading", { level: 1, name: "Home" })).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "保存" })).toBeInTheDocument();
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn(),
+}));
+
+test("トップページを開いたら、レシピ一覧画面へ移動する", () => {
+  Page();
+  expect(redirect).toHaveBeenCalledWith("/recipes");
+
 });
