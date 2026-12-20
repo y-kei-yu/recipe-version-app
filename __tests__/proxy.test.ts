@@ -18,7 +18,7 @@ test("会員証がない", () => {
 test("会員証が正しい", () => {
   vi.stubEnv("BASIC_AUTH_USER", "test");
   vi.stubEnv("BASIC_AUTH_PASSWORD", "pass");
-  // dGVzdDpwYXNz=は以下のコマンド実行
+  // dGVzdDpwYXNzは以下のコマンド実行
   // node -p 'Buffer.from("test:pass").toString("base64")'
   const request = new NextRequest("http://localhost:3000/recipes", {
     headers: { authorization: `Basic dGVzdDpwYXNz` },
