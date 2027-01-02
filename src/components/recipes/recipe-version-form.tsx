@@ -36,6 +36,16 @@ export default function RecipeVersionForm({
           className={`min-h-40 px-3 leading-relaxed ${controlClass}`}
         />
       </div>
+      <div className={fieldClass}>
+        <Label htmlFor="changeMemo" className={labelClass}>変更メモ（任意）</Label>
+        <p className="text-sm text-muted-foreground">前のバージョンから変えたところを書いてください</p>
+        <Textarea
+          id="changeMemo"
+          name="changeMemo"
+          placeholder={"例）はちみつを追加"}
+          className={`min-h-40 px-3 leading-relaxed ${controlClass}`}
+        />
+      </div>
     </form>
   );
 }
